@@ -1,0 +1,95 @@
+﻿<Window x:Class="Testing1314Practice.WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Демонстрация экспорта/импорта данных" 
+        Height="500" 
+        Width="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   Text="Работа с файлами (Экспорт/Импорт)" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Margin="0,0,0,10"/>
+
+        <!-- Поле для ввода данных -->
+        <GroupBox Grid.Row="1" Header="Введите данные для экспорта" Margin="0,0,0,10">
+            <TextBox x:Name="txtInputData" 
+                     Height="80" 
+                     TextWrapping="Wrap" 
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="5"/>
+        </GroupBox>
+
+        <!-- Поле для отображения пути к файлу -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Путь к файлу:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtFilePath" 
+                     Height="25" 
+                     IsReadOnly="True"
+                     Background="#F0F0F0"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="Импортированные данные:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtImportedData" 
+                     Height="100" 
+                     TextWrapping="Wrap" 
+                     IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Background="#F9F9F9"
+                     Padding="5"/>
+        </StackPanel>
+
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="3" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,10">
+            <Button Content="📤 Экспорт в файл" 
+                    Click="BtnExport_Click"
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Background="#4CAF50"
+                    Foreground="White"
+                    FontWeight="Bold"/>
+
+            <Button Content="📥 Импорт из файла" 
+                    Click="BtnImport_Click"
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Background="#2196F3"
+                    Foreground="White"
+                    FontWeight="Bold"/>
+
+            <Button Content="🔄 Очистить" 
+                    Click="BtnClear_Click"
+                    Width="100" 
+                    Height="35" 
+                    Margin="5"
+                    Background="#FF9800"
+                    Foreground="White"
+                    FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Статус -->
+        <TextBlock Grid.Row="4" 
+                   x:Name="txtStatus" 
+                   Text="Готов к работе" 
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,0"/>
+    </Grid>
+</Window>
